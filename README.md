@@ -2,6 +2,10 @@
 
 This repository accompanies the paper *Ontology-Based Detection and Prioritization of Network Intrusions*. It contains the rules and calibrated thresholds used to assign review priorities to network flows from previously computed model outputs.
 
+## Abbreviations
+
+AE — autoencoder; MLP — multilayer perceptron; ANFIS — adaptive neuro-fuzzy inference system; Fuzzy ART — fuzzy adaptive resonance theory; DoS — denial of service; LOCO — leave-one-class-out. AU and AK denote ANFIS Unknown and Known; FK denotes Fuzzy ART Known. Strong denotes satisfaction of all three classifier uncertainty criteria.
+
 ## Assignment of review priorities
 
 The frame-based ontology assigns each network flow one of four priorities. Flows assigned High or Medium enter the active review queue. Those assigned Watch remain available for further analysis, while Low requires no immediate review.
@@ -22,6 +26,10 @@ The lower thresholds for classifier confidence and the difference between the tw
 On the validation set, the ANFIS threshold maximized recall for unknown attacks subject to a false positive rate of at most 5%. For Fuzzy ART, the highest tested vigilance satisfying the 5% limit on false novelty was selected. The choice parameter α and learning rate β were fixed at 0.001 and 1.0, respectively. The autoencoder used a 32-dimensional latent representation.
 
 When reapplying the rules to stored outputs, retain the original ANFIS and Fuzzy ART predictions. Restore single-precision scores (`float32`) before comparing them with the full-precision thresholds in the configuration. Rounding near a threshold can change the assigned priority.
+
+## Сокращения
+
+AE — автоэнкодер; MLP — многослойный перцептрон; ANFIS — адаптивная нейро-нечёткая система вывода; Fuzzy ART — нечёткая теория адаптивного резонанса; DoS — отказ в обслуживании; LOCO — исключение одного класса из обучения. AU и AK обозначают решения ANFIS Unknown и Known, FK — соответствие известной категории Fuzzy ART. Strong означает выполнение всех трёх критериев неопределённости классификатора.
 
 ## Назначение приоритета проверки сетевых потоков
 
