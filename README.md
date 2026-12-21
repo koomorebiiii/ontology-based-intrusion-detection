@@ -1,5 +1,7 @@
 # Ontology-Based Detection and Prioritization of Network Intrusions
 
+This repository accompanies the paper *Ontology-Based Detection and Prioritization of Network Intrusions*. It contains the rules and calibrated thresholds used to assign review priorities to network flows from previously computed model outputs.
+
 ## Assignment of review priorities
 
 The frame-based ontology assigns each network flow one of four priorities. Flows assigned High or Medium enter the active review queue. Those assigned Watch remain available for further analysis, while Low requires no immediate review.
@@ -13,17 +15,21 @@ Each configuration records the eight production rules and the thresholds used in
 | Held-out class | Seed 42 | Seed 43 | Seed 44 |
 |---|---|---|---|
 | DoS | [42](DoS_seed_42.json) | [43](DoS_seed_43.json) | [44](DoS_seed_44.json) |
-| Exploits | [42](ontology_v9_config.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
+| Exploits | [42](Exploits_seed_42.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
 
 The lower thresholds for classifier confidence and the difference between the two highest class probabilities were set at the respective 25th percentiles of the known-class calibration distributions. The upper thresholds for normalized entropy and reconstruction error were set at the 75th and 95th percentiles, respectively.
 
 On the validation set, the ANFIS threshold maximized recall for unknown attacks subject to a false positive rate of at most 5%. For Fuzzy ART, the highest tested vigilance satisfying the 5% limit on false novelty was selected. The choice parameter α and learning rate β were fixed at 0.001 and 1.0, respectively. The autoencoder used a 32-dimensional latent representation.
 
+When reapplying the rules to stored outputs, retain the original ANFIS and Fuzzy ART predictions. Restore single-precision scores (`float32`) before comparing them with the full-precision thresholds in the configuration. Rounding near a threshold can change the assigned priority.
+
 ## Назначение приоритета проверки сетевых потоков
+
+В репозитории представлены материалы к статье *Ontology-Based Detection and Prioritization of Network Intrusions*. Приведённые правила и пороговые значения позволяют воспроизвести назначение приоритета проверки сетевых потоков по сохранённым выходным данным моделей.
 
 В зависимости от присвоенного фреймовой онтологией приоритета потоки направляются на проверку (High и Medium), остаются под наблюдением (Watch) либо не требуют оперативного анализа (Low).
 
-Восемь продукционных правил применяются в два этапа. Предварительный приоритет определяется первым из [правил R2–R8](frame_ontology_core.py), условия которого выполнены. Затем [правило R1](frame_ontology_v9.py) позволяет повысить приоритет с Low или Watch до Medium при согласовании оценок трёх моделей. Для этого ошибка восстановления автоэнкодера должна достигать порогового значения или превышать его, ANFIS должна указывать на возможную принадлежность потока к неизвестному классу атак, а Fuzzy ART не должна обнаруживать соответствия ни одной из сформированных категорий. Ранее назначенные приоритеты High и Medium сохраняются.
+Восемь продукционных правил применяются в два этапа. Предварительный приоритет определяется первым из [правил R2–R8](frame_ontology_core.py), условия которого выполнены. Если потоку присвоен приоритет Low или Watch, [правило R1](frame_ontology_v9.py) повышает его до Medium при одновременном выполнении трёх условий. Ошибка восстановления автоэнкодера достигает порога или превышает его, ANFIS указывает на возможную принадлежность потока к неизвестному классу атак, а Fuzzy ART не находит соответствия ни одной из сформированных категорий. Приоритеты High и Medium сохраняются.
 
 ## Определение пороговых значений
 
@@ -32,23 +38,25 @@ On the validation set, the ANFIS threshold maximized recall for unknown attacks 
 | Исключённый класс | Seed 42 | Seed 43 | Seed 44 |
 |---|---|---|---|
 | DoS | [42](DoS_seed_42.json) | [43](DoS_seed_43.json) | [44](DoS_seed_44.json) |
-| Exploits | [42](ontology_v9_config.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
+| Exploits | [42](Exploits_seed_42.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
 
 По распределениям оценок на калибровочной выборке известных классов определялись нижние пороги уверенности классификатора и разности двух наибольших вероятностей классов. Для обоих показателей использовался 25-й процентиль соответствующего распределения. Верхние пороги нормированной энтропии и ошибки восстановления определялись по 75-му и 95-му процентилям соответственно.
 
 На валидационной выборке порог ANFIS выбирался по максимуму полноты выявления неизвестных атак при доле ложных срабатываний до 5 %. Для Fuzzy ART из рассмотренных значений параметра бдительности выбиралось наибольшее, при котором доля известных потоков, ошибочно отнесённых к новым, не превышала 5 %. Параметр выбора α и скорость обучения β составляли 0,001 и 1,0 соответственно. Автоэнкодер формировал 32-мерное представление входных данных.
 
+При повторном применении правил к сохранённым данным используются исходные решения ANFIS и Fuzzy ART. Перед сравнением с порогами из файла конфигурации следует восстановить исходную точность оценок (`float32`). Округление значений вблизи порога может изменить приоритет проверки.
+
 ## Initialization / Инициализация
 
-Clone the repository into a directory named `ontology` and run the example from its parent directory.
+The example initializes the rule engine for the Exploits holdout with seed 42. Clone the repository into a directory named `ontology` and run the example from its parent directory.
 
-Для сохранения путей импорта репозиторий следует клонировать в каталог `ontology`, а пример выполнить из родительского каталога.
+В примере инициализируется механизм вывода для эксперимента с исключением Exploits при seed = 42. Для сохранения путей импорта репозиторий следует клонировать в каталог `ontology`, а пример выполнить из родительского каталога.
 
 ```python
 import json
 from pathlib import Path
 from ontology.frame_ontology_v9 import FrameOntologyEngineV9, thresholds_from_dict
 
-config = json.loads(Path("ontology/ontology_v9_config.json").read_text())
+config = json.loads(Path("ontology/Exploits_seed_42.json").read_text(encoding="utf-8"))
 engine = FrameOntologyEngineV9(thresholds_from_dict(config["thresholds"]))
 ```
