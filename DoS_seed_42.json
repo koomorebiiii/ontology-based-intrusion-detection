@@ -1,0 +1,63 @@
+{
+  "version": "Ontology V9",
+  "protocol": "LOCO_V9_PRIMARY_RETRAINED",
+  "held_out_class": "DoS",
+  "seed": 42,
+  "known_classes": [
+    "Normal",
+    "Generic",
+    "Exploits",
+    "Fuzzers",
+    "Reconnaissance"
+  ],
+  "development_unknown_classes": [
+    "Analysis",
+    "Backdoor"
+  ],
+  "numeric_thresholds_recalibrated": true,
+  "policy_id": "AE_ANFIS_FUZZY_CONSENSUS_V1",
+  "rules_changed": false,
+  "thresholds": {
+    "low_confidence": 0.7359479367733002,
+    "low_margin": 0.5659758448600769,
+    "high_entropy": 0.4201478660106659,
+    "high_reconstruction_error": 0.0433190662413835,
+    "dos_support_probability": 0.0,
+    "anfis_threshold": 0.863884449005127,
+    "fuzzy_art_vigilance": 0.9400000000000004
+  },
+  "threshold_calibration": {
+    "low_confidence": "known calibration q25",
+    "low_margin": "known calibration q25",
+    "high_entropy": "known calibration q75",
+    "high_reconstruction_error": "known calibration q95",
+    "dos_support_probability": "known calibration q95",
+    "anfis_threshold": "fold-trained ANFIS threshold",
+    "fuzzy_art_vigilance": "fold-trained Fuzzy ART vigilance"
+  },
+  "priority_levels": [
+    "High",
+    "Medium",
+    "Watch",
+    "Low"
+  ],
+  "active_review_priorities": [
+    "High",
+    "Medium"
+  ],
+  "monitoring_priorities": [
+    "High",
+    "Medium",
+    "Watch"
+  ],
+  "rules": {
+    "V9_R1": "AE high + ANFIS Unknown + Fuzzy ART Novel + base Low/Watch -> Medium",
+    "V9_R2": "AU + FK + Strong + DoS -> High",
+    "V9_R3": "AU + FK + Strong -> High",
+    "V9_R4": "AU + FK + non-Strong -> Watch",
+    "V9_R5": "AK + FK + Strong + DoS -> Medium",
+    "V9_R6": "AK + FK + Strong other -> Watch",
+    "V9_R7": "Fuzzy Novel -> Watch",
+    "V9_R8": "ordinary Known -> Low"
+  }
+}
