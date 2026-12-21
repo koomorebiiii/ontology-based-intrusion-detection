@@ -8,7 +8,12 @@ The eight production rules are applied in two stages. The first matching [rule i
 
 ## Threshold calibration
 
-The [configuration file](ontology_v9_config.json) contains the complete rule set and the thresholds obtained on UNSW-NB15 with **Exploits excluded from training and seed = 42**. The same rules were used throughout the study, whereas the thresholds were recalibrated for each run.
+Each configuration records the eight production rules and the thresholds used in one UNSW-NB15 experiment. The rules remained fixed across both held-out classes and all three random seeds. Thresholds were calibrated separately for each run.
+
+| Held-out class | Seed 42 | Seed 43 | Seed 44 |
+|---|---|---|---|
+| DoS | [42](DoS_seed_42.json) | [43](DoS_seed_43.json) | [44](DoS_seed_44.json) |
+| Exploits | [42](ontology_v9_config.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
 
 The lower thresholds for classifier confidence and the difference between the two highest class probabilities were set at the respective 25th percentiles of the known-class calibration distributions. The upper thresholds for normalized entropy and reconstruction error were set at the 75th and 95th percentiles, respectively.
 
@@ -22,7 +27,12 @@ On the validation set, the ANFIS threshold maximized recall for unknown attacks 
 
 ## Определение пороговых значений
 
-В [файле конфигурации](ontology_v9_config.json) приведены полный набор правил и пороговые значения, полученные на данных UNSW-NB15 **при исключении класса Exploits из обучения и seed = 42**. Во всех экспериментах использовались одни и те же правила, при этом пороги определялись заново для каждого повторения.
+В каждом файле приведены восемь продукционных правил и пороговые значения для соответствующего эксперимента на данных UNSW-NB15. При исключении из обучения класса DoS или Exploits набор правил сохранялся, а пороги определялись отдельно для каждого начального значения генератора псевдослучайных чисел (seed).
+
+| Исключённый класс | Seed 42 | Seed 43 | Seed 44 |
+|---|---|---|---|
+| DoS | [42](DoS_seed_42.json) | [43](DoS_seed_43.json) | [44](DoS_seed_44.json) |
+| Exploits | [42](ontology_v9_config.json) | [43](Exploits_seed_43.json) | [44](Exploits_seed_44.json) |
 
 По распределениям оценок на калибровочной выборке известных классов определялись нижние пороги уверенности классификатора и разности двух наибольших вероятностей классов. Для обоих показателей использовался 25-й процентиль соответствующего распределения. Верхние пороги нормированной энтропии и ошибки восстановления определялись по 75-му и 95-му процентилям соответственно.
 
